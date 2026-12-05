@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #0891b2;
+    --color-primary-light: #22d3ee;
+    --color-primary-dark: #0e7490;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    font-family: 'Be Vietnam Pro', sans-serif;
+  }
+}
+
+@layer components {
+  /* Nút chính */
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2.5 px-5 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-primary-600 dark:text-primary-400 font-semibold py-2.5 px-5 rounded-xl border border-primary-200 dark:border-primary-800 transition-all duration-200;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary-600 text-primary-600 hover:bg-primary-50 font-semibold py-2.5 px-5 rounded-xl transition-all duration-200;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-2xl shadow-card hover:shadow-card-hover transition-shadow duration-200 border border-gray-100 dark:border-gray-700;
+  }
+
+  /* Input */
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+  }
+
+  /* Badge level */
+  .badge-beginner { @apply bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300 text-xs font-semibold px-2.5 py-1 rounded-full; }
+  .badge-elementary { @apply bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300 text-xs font-semibold px-2.5 py-1 rounded-full; }
+  .badge-intermediate { @apply bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300 text-xs font-semibold px-2.5 py-1 rounded-full; }
+  .badge-advanced { @apply bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300 text-xs font-semibold px-2.5 py-1 rounded-full; }
+
+  /* Section */
+  .section {
+    @apply py-16 px-4 max-w-7xl mx-auto;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold text-gray-900 dark:text-white mb-2;
+  }
+
+  .section-subtitle {
+    @apply text-gray-500 dark:text-gray-400 text-lg mb-10;
+  }
+}
+
+/* Dark mode scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { @apply bg-gray-100 dark:bg-gray-800; }
+::-webkit-scrollbar-thumb { @apply bg-primary-300 dark:bg-primary-700 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-primary-400 dark:bg-primary-600; }
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in { animation: fadeIn 0.3s ease-out; }
+
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }

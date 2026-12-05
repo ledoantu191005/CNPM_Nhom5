@@ -1,0 +1,10 @@
+server/.env
+server/.env.*
+!server/.env.example
+atlas-credentials.env
+node_modules/
+.next/
+*.log
+*.tsbuildinfo
+.env
+.env.local
